@@ -1,5 +1,7 @@
 # 📊 Customer Churn Intelligence & Retention Optimization Platform
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit-red?logo=streamlit)](https://customer-churn-intelligence-systemgit-8vqsu64gcphhkcwqhwvmsb.streamlit.app/)
+
 An end-to-end customer analytics solution that combines Machine Learning, Customer Lifetime Value (CLV), RFM Segmentation, Power BI, Streamlit, SQL, and Excel to predict customer churn, prioritize retention efforts, and optimize campaign ROI.
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue)
@@ -7,6 +9,11 @@ An end-to-end customer analytics solution that combines Machine Learning, Custom
 ![SQL](https://img.shields.io/badge/SQL-MySQL-orange)
 ![Streamlit](https://img.shields.io/badge/Streamlit-Deployed-red)
 ![XGBoost](https://img.shields.io/badge/XGBoost-ML-success)
+
+## 🔗 Quick Links
+
+- 🚀 Live Demo: https://customer-churn-intelligence-systemgit-8vqsu64gcphhkcwqhwvmsb.streamlit.app/
+- 📂 GitHub Repository: https://github.com/debkundu1507/Customer-Churn-Intelligence-System
 
 ## Project Overview
 
