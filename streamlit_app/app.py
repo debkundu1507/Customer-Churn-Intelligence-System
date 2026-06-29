@@ -1,5 +1,13 @@
 import streamlit as st
 import pandas as pd
+from utils import DATA_FOLDER
+
+from pathlib import Path
+st.write("Current Working Directory:", Path.cwd())
+st.write("Utils file:", Path(__file__).resolve())
+st.write("DATA_FOLDER:", DATA_FOLDER)
+st.write("DATA_FOLDER exists:", DATA_FOLDER.exists())
+st.write("CSV exists:", (DATA_FOLDER / "customer_value_risk_dataset.csv").exists())
 
 # --------------------------------------------------
 # PAGE CONFIG
@@ -18,7 +26,7 @@ st.set_page_config(
 @st.cache_data
 def load_data():
     return pd.read_csv(
-        "../data/processed/customer_value_risk_dataset.csv"
+        DATA_FOLDER / "customer_value_risk_dataset.csv"
     )
 
 df = load_data()

@@ -1,6 +1,8 @@
 import streamlit as st
 import pandas as pd
 import plotly.express as px
+from utils import DATA_FOLDER
+
 
 # =====================================================
 # PAGE CONFIG
@@ -21,7 +23,7 @@ st.caption("RFM Segmentation | Customer Lifetime Value Analytics")
 @st.cache_data
 def load_data():
     return pd.read_csv(
-        "../data/processed/customer_value_risk_dataset.csv"
+        DATA_FOLDER /"customer_value_risk_dataset.csv"
     )
 
 df = load_data()

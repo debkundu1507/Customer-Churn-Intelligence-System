@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 import plotly.express as px
+from utils import DATA_FOLDER
 
 
 # =====================================================
@@ -24,7 +25,7 @@ st.caption(
 @st.cache_data
 def load_data():
     return pd.read_csv(
-        "../data/processed/customer_retention_strategy.csv"
+        DATA_FOLDER /"customer_retention_strategy.csv"
     )
 
 df = load_data()

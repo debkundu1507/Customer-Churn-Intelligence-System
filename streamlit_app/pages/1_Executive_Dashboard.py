@@ -2,6 +2,8 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 import plotly.express as px
+from utils import DATA_FOLDER
+
 
 # =====================================================
 # PAGE CONFIG
@@ -22,10 +24,17 @@ st.caption("Telecom Customer Churn Intelligence Dashboard")
 @st.cache_data
 def load_data():
     return pd.read_csv(
-        "../data/processed/customer_retention_strategy.csv"
+       DATA_FOLDER / "customer_retention_strategy.csv"
     )
 
 df = load_data()
+
+st.write("DATA_FOLDER =", DATA_FOLDER)
+st.write("Exists =", DATA_FOLDER.exists())
+st.write(
+    "CSV Exists =",
+    (DATA_FOLDER / "customer_retention_strategy.csv").exists()
+)
 
 # =====================================================
 # SIDEBAR FILTERS
