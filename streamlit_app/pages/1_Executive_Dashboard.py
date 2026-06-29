@@ -29,13 +29,6 @@ def load_data():
 
 df = load_data()
 
-st.write("DATA_FOLDER =", DATA_FOLDER)
-st.write("Exists =", DATA_FOLDER.exists())
-st.write(
-    "CSV Exists =",
-    (DATA_FOLDER / "customer_retention_strategy.csv").exists()
-)
-
 # =====================================================
 # SIDEBAR FILTERS
 # =====================================================
