@@ -23,11 +23,18 @@ st.caption("Telecom Customer Churn Intelligence Dashboard")
 
 @st.cache_data
 def load_data():
-    return pd.read_csv(
-       DATA_FOLDER / "customer_retention_strategy.csv"
+    customer_df = pd.read_csv(
+        DATA_FOLDER / "customer_retention_strategy.csv"
     )
 
-df = load_data()
+    campaign_df = pd.read_csv(
+        DATA_FOLDER / "optimized_retention_strategy.csv"
+    )
+
+    return customer_df, campaign_df
+
+
+df, campaign_df = load_data()
 
 # =====================================================
 # SIDEBAR FILTERS
@@ -72,11 +79,11 @@ churn_rate = (
     * 100
 )
 
-revenue_at_risk = filtered_df["Revenue_At_Risk"].sum()
+revenue_at_risk = campaign_df["Revenue_At_Risk"].sum()
 
-revenue_saved = filtered_df["Expected_Revenue_Saved"].sum()
+revenue_saved = campaign_df["Expected_Revenue_Saved"].sum()
 
-net_roi = filtered_df["Net_ROI"].sum()
+net_roi = campaign_df["Net_ROI"].sum()
 
 high_risk_customers = (
     filtered_df["Risk_Level"]
@@ -84,11 +91,21 @@ high_risk_customers = (
     .sum()
 )
 
+campaign_customers = len(campaign_df)
+
+roi_pct = (
+    (
+        campaign_df["Net_ROI"].sum()
+        /
+        campaign_df["Estimated_Retention_Cost"].sum()
+    ) * 100
+)
+
 # =====================================================
 # KPI ROW
 # =====================================================
 
-c1, c2, c3, c4, c5, c6 = st.columns(6)
+c1,c2,c3,c4,c5,c6,c7 = st.columns(7)
 
 c1.metric(
     "Total Customers",
@@ -125,6 +142,11 @@ c5.metric(
 c6.metric(
     "High Risk Customers",
     f"{high_risk_customers:,}"
+)
+
+c7.metric(
+    "Campaign Customers",
+    f"{campaign_customers:,}"
 )
 
 st.divider()
