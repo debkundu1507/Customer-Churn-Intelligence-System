@@ -1,4 +1,4 @@
-# 📊 Customer Churn Intelligence & Retention Optimization Platform
+# 📊 Customer Churn Intelligence System with RFM Segmentation & Retention ROI Engine
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit-red?logo=streamlit)](https://customer-churn-intelligence-systemgit-8vqsu64gcphhkcwqhwvmsb.streamlit.app/)
 
